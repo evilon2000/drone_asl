@@ -1,0 +1,100 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASL1 DRC Demo</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/mqtt/dist/mqtt.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>ASL1 交互控制台</h1>
+        <p>Dock SN: <strong id="dockSnLabel">8UUXN8C00A0K4A</strong></p>
+      </div>
+      <div class="status-wrap">
+        <span id="connStatus" class="badge badge-offline">未连接</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <h2>连接配置</h2>
+
+        <label>Dock SN</label>
+        <input id="dockSnInput" type="text" value="8UUXN8C00A0K4A" />
+
+        <label>Broker URL (WebSocket)</label>
+        <input id="brokerUrl" type="text" value="ws://127.0.0.1:8083/mqtt" />
+
+        <label>Client ID</label>
+        <input id="clientId" type="text" />
+
+        <label>用户名（可选）</label>
+        <input id="username" type="text" />
+
+        <label>密码（可选）</label>
+        <input id="password" type="password" />
+
+        <label class="inline">
+          <input id="mockMode" type="checkbox" checked />
+          模拟模式（不连真实 Broker，也可交互演示）
+        </label>
+
+        <div class="topic-box">
+          <div>下行 Topic: <code id="downTopic">thing/product/8UUXN8C00A0K4A/drc/down</code></div>
+          <div>上行 Topic: <code id="upTopic">thing/product/8UUXN8C00A0K4A/drc/up</code></div>
+        </div>
+
+        <div class="btn-row">
+          <button id="connectBtn">连接</button>
+          <button id="disconnectBtn" class="ghost">断开</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>喊话器指令</h2>
+
+        <label>模板</label>
+        <select id="presetSelect">
+          <option value="drc_speaker_tts_set">TTS 设置并播放 (drc_speaker_tts_set)</option>
+          <option value="drc_speaker_play_volume_set">设置音量 (drc_speaker_play_volume_set)</option>
+          <option value="drc_speaker_play_mode_set">设置播放模式 (drc_speaker_play_mode_set)</option>
+          <option value="drc_speaker_replay">重新播放 (drc_speaker_replay)</option>
+          <option value="drc_speaker_play_stop">停止播放 (drc_speaker_play_stop)</option>
+        </select>
+
+        <div class="btn-row">
+          <button id="loadPresetBtn" class="ghost">加载模板</button>
+          <button id="regenMetaBtn" class="ghost">刷新 bid/tid/timestamp</button>
+        </div>
+
+        <label>消息 JSON（可编辑）</label>
+        <textarea id="payloadEditor" spellcheck="false"></textarea>
+
+        <div class="btn-row">
+          <button id="sendBtn">发送到下行 Topic</button>
+          <button id="clearEditorBtn" class="ghost">清空</button>
+        </div>
+
+        <p class="hint">
+          说明：模板 Method 来自你确认的 Dock 功能集 DRC 喊话器时序文档，字段可能因固件/版本存在差异，联调时可直接在编辑器调整。
+        </p>
+      </section>
+
+      <section class="panel panel-log">
+        <h2>交互日志</h2>
+        <div class="btn-row">
+          <button id="clearLogBtn" class="ghost">清空日志</button>
+          <button id="downloadLogBtn" class="ghost">导出日志</button>
+        </div>
+        <pre id="logBox"></pre>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
